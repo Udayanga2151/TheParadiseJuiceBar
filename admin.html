@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050506">
+<meta name="color-scheme" content="only dark">
+<title>Paradise Admin</title>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/admin-icon-192.png">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<!-- Icons (drawn once, used with <use href="#i-...">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19l1.5-4A8 8 0 1 1 9 18.5Z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-5.3 2A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1A3 3 0 0 1 4 11zM5 14v6h14v-6M10 20v-4h4v4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1zM4 7l12-3v3M16 13h2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- ============ LOGIN ============ -->
+  <section class="view" id="v-login" hidden>
+    <div class="center-col">
+      <img src="icons/logo.png" alt="" class="login-logo" width="96" height="96">
+      <h1>Owner login</h1>
+      <p class="muted">The Paradise Juice Bar &amp; Restaurant</p>
+      <form id="loginForm" class="stack" novalidate>
+        <label class="field">
+          <span>Password</span>
+          <span class="pw-wrap"><input id="loginPw" type="password" autocomplete="current-password" required>
+            <button type="button" class="eye" data-eye="loginPw" aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></span>
+        </label>
+        <p class="err" id="loginErr" role="alert" hidden></p>
+        <button class="btn" type="submit" id="loginBtn">Log in</button>
+      </form>
+      <p class="muted small">Forgot it? Ask Nova to reset it.</p>
+    </div>
+  </section>
+
+  <!-- ============ SET / CHANGE PASSWORD ============ -->
+  <section class="view" id="v-password" hidden>
+    <div class="bar"><button class="back" type="button" data-go="home" id="pwBack"><svg class="i"><use href="#i-left"/></svg>Home</button></div>
+    <div class="ic-big"><svg class="i"><use href="#i-lock"/></svg></div>
+    <h2 id="pwTitle">Make your own password</h2>
+    <p class="muted" id="pwLead">Only you will know it. Nova can't see it either.</p>
+    <form id="pwForm" class="stack" novalidate>
+      <label class="field" id="pwCurrentField"><span>Current password</span>
+        <span class="pw-wrap"><input id="pwCurrent" type="password" autocomplete="current-password">
+          <button type="button" class="eye" data-eye="pwCurrent" aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></span></label>
+      <label class="field"><span>New password</span>
+        <span class="pw-wrap"><input id="pwNew" type="password" autocomplete="new-password">
+          <button type="button" class="eye" data-eye="pwNew" aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></span></label>
+      <label class="field"><span>Type it again</span>
+        <span class="pw-wrap"><input id="pwAgain" type="password" autocomplete="new-password">
+          <button type="button" class="eye" data-eye="pwAgain" aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></span></label>
+      <ul class="rules" id="pwRules">
+        <li data-rule="len">At least 6 letters or numbers</li>
+        <li data-rule="same">Both are the same</li>
+        <li data-rule="easy">Not easy to guess (123456, the shop phone)</li>
+      </ul>
+      <p class="err" id="pwErr" role="alert" hidden></p>
+      <button class="btn save" type="submit" id="pwSave">Save password</button>
+    </form>
+  </section>
+
+  <!-- ============ HOME ============ -->
+  <section class="view" id="v-home" hidden>
+    <div class="bar">
+      <div class="brand"><img src="icons/logo.png" alt="" width="40" height="40">Paradise<span class="tag">ADMIN</span></div>
+      <a class="ghost" href="./?from=admin"><svg class="i"><use href="#i-ext"/></svg>View site</a>
+    </div>
+    <h2 id="hello">Hello</h2>
+    <p class="muted">What do you want to change?</p>
+    <div class="tiles">
+      <button class="tile" type="button" data-go="menu"><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><span><b>Menu, prices &amp; photos</b><small id="tMenu"></small></span></button>
+      <button class="tile" type="button" data-go="specials"><span class="ic"><svg class="i"><use href="#i-star"/></svg></span><span><b>Today's specials</b><small id="tSpecials"></small></span></button>
+      <button class="tile" type="button" data-go="shop"><span class="ic"><svg class="i"><use href="#i-store"/></svg></span><span><b>Shop &amp; hours</b><small id="tShop"></small></span></button>
+      <button class="tile" type="button" data-go="phone"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span><b>Order phone</b><small id="tPhone"></small></span></button>
+      <button class="tile full" type="button" data-go="money"><span class="ic"><svg class="i"><use href="#i-wallet"/></svg></span><span><b>Money</b><small>Daily income and expenses, reports</small></span></button>
+    </div>
+    <div class="row-btns">
+      <button class="ghost" type="button" data-go="password"><svg class="i"><use href="#i-lock"/></svg>Change password</button>
+      <button class="ghost" type="button" id="logoutBtn"><svg class="i"><use href="#i-logout"/></svg>Log out</button>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="view" id="v-menu" hidden>
+    <div class="bar"><button class="back" type="button" data-go="home"><svg class="i"><use href="#i-left"/></svg>Home</button>
+      <a class="ghost" href="./?from=admin"><svg class="i"><use href="#i-ext"/></svg>View site</a></div>
+    <h2>Menu</h2>
+    <div class="chips" id="catChips" role="tablist" aria-label="Groups"></div>
+    <div class="list" id="itemList"></div>
+    <button class="addbox" type="button" id="addOpen"><svg class="i"><use href="#i-plus"/></svg>Add a new drink</button>
+    <div class="savebar" id="menuSaveBar" hidden><button class="btn" type="button" id="menuSave">Save</button></div>
+  </section>
+
+  <!-- ============ ADD DRINK ============ -->
+  <section class="view" id="v-add" hidden>
+    <div class="bar"><button class="back" type="button" data-go="menu"><svg class="i"><use href="#i-left"/></svg>Back</button></div>
+    <h2>New drink</h2>
+    <form id="addForm" class="stack" novalidate>
+      <div class="field"><span>Group</span><div class="chips wrap" id="addCats"></div></div>
+      <label class="field" id="newCatField" hidden><span>New group name</span><input id="addNewCat" maxlength="40" placeholder="e.g. Smoothies"></label>
+      <label class="field"><span>Name (English)</span><input id="addName" maxlength="60" required></label>
+      <label class="field"><span>Sinhala name (optional)</span><input id="addSi" class="si" maxlength="60"></label>
+      <div class="row2">
+        <label class="field"><span>Price (Rs.)</span><input id="addPrice" inputmode="numeric" maxlength="6" required></label>
+        <label class="field"><span>Large price (optional)</span><input id="addLarge" inputmode="numeric" maxlength="6"></label>
+      </div>
+      <label class="field"><span>Short description (optional)</span><input id="addDesc" maxlength="200"></label>
+      <p class="muted small">No photo yet? The drawn cup shows. You can add a photo after saving.</p>
+      <p class="err" id="addErr" role="alert" hidden></p>
+      <button class="btn save" type="submit">Add to menu</button>
+    </form>
+  </section>
+
+  <!-- ============ SPECIALS ============ -->
+  <section class="view" id="v-specials" hidden>
+    <div class="bar"><button class="back" type="button" data-go="home"><svg class="i"><use href="#i-left"/></svg>Home</button></div>
+    <h2>Today's specials</h2>
+    <p class="muted">Customers see these at the top of the menu.</p>
+    <div class="list" id="specialList"></div>
+    <div class="savebar" id="spSaveBar" hidden><button class="btn" type="button" id="spSave">Save</button></div>
+  </section>
+
+  <!-- ============ SHOP & HOURS ============ -->
+  <section class="view" id="v-shop" hidden>
+    <div class="bar"><button class="back" type="button" data-go="home"><svg class="i"><use href="#i-left"/></svg>Home</button></div>
+    <h2>Shop &amp; hours</h2>
+    <form id="shopForm" class="stack" novalidate>
+      <div class="row2">
+        <label class="field"><span>Opens</span><input id="sOpen" type="time" required></label>
+        <label class="field"><span>Closes</span><input id="sClose" type="time" required></label>
+      </div>
+      <label class="switch-row"><span><b>Closed today</b><small>The site shows "Closed today" until you switch it off.</small></span>
+        <input type="checkbox" id="sClosedToday" class="sw"></label>
+      <div class="field"><span>Closed days (holidays)</span>
+        <div class="date-add"><input id="sDate" type="date"><button type="button" class="ghost" id="sDateAdd"><svg class="i"><use href="#i-plus"/></svg>Add</button></div>
+        <div class="date-list" id="sDates"></div>
+      </div>
+      <label class="field"><span>Notice on the site (optional)</span><input id="sNotice" maxlength="140" placeholder="e.g. Poya day: open from 10 AM"></label>
+      <label class="field"><span>Facebook link (optional)</span><input id="sFacebook" type="url" placeholder="https://facebook.com/..."></label>
+      <label class="field"><span>Instagram link (optional)</span><input id="sInstagram" type="url" placeholder="https://instagram.com/..."></label>
+      <p class="err" id="shopErr" role="alert" hidden></p>
+      <button class="btn save" type="submit">Save</button>
+    </form>
+  </section>
+
+  <!-- ============ PHONE ============ -->
+  <section class="view" id="v-phone" hidden>
+    <div class="bar"><button class="back" type="button" data-go="home"><svg class="i"><use href="#i-left"/></svg>Home</button></div>
+    <h2>Order phone</h2>
+    <form id="phoneForm" class="stack" novalidate>
+      <label class="field"><span>Shop phone (WhatsApp)</span><input id="pNumber" class="big-input" inputmode="tel" maxlength="16" required></label>
+      <p class="muted small">Example: 0712345678</p>
+      <div class="field"><span>Customers' WhatsApp orders go to this number</span>
+        <div class="wa-preview"><b id="pPreviewTo"></b><br>*New order · The Paradise Juice Bar*<br>Dine in · Table 2<br>1 × Mango – Rs. 300</div></div>
+      <a class="ghost" id="pTest" target="_blank" rel="noopener" href="#"><svg class="i"><use href="#i-chat"/></svg>Test WhatsApp</a>
+      <p class="err" id="phoneErr" role="alert" hidden></p>
+      <button class="btn save" type="submit">Save phone</button>
+    </form>
+  </section>
+
+  <!-- ============ MONEY ============ -->
+  <section class="view" id="v-money" hidden>
+    <div class="bar"><button class="back" type="button" data-go="home"><svg class="i"><use href="#i-left"/></svg>Home</button>
+      <button class="ghost" type="button" data-go="reports"><svg class="i"><use href="#i-chart"/></svg>Reports</button></div>
+    <h2>Money</h2>
+    <div class="day-nav">
+      <button type="button" class="round" id="dayPrev" aria-label="Previous day"><svg class="i"><use href="#i-left"/></svg></button>
+      <label class="day-pick"><svg class="i"><use href="#i-calendar"/></svg><span id="dayLabel"></span><input type="date" id="dayInput" aria-label="Pick a day"></label>
+      <button type="button" class="round" id="dayNext" aria-label="Next day"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="kpi" id="dayKpi"></div>
+    <div class="guide" id="dayOrders" hidden></div>
+    <div class="list" id="entryList"></div>
+    <div class="savebar two"><button class="btn in" type="button" data-add="in"><svg class="i"><use href="#i-plus"/></svg>Income</button>
+      <button class="btn ex" type="button" data-add="ex"><svg class="i"><use href="#i-plus"/></svg>Expense</button></div>
+  </section>
+
+  <!-- ============ REPORTS ============ -->
+  <section class="view" id="v-reports" hidden>
+    <div class="bar"><button class="back" type="button" data-go="money"><svg class="i"><use href="#i-left"/></svg>Money</button>
+      <button class="ghost" type="button" id="rShare"><svg class="i"><use href="#i-share"/></svg>Share</button></div>
+    <h2>Reports</h2>
+    <div class="chips" id="rRange" role="tablist" aria-label="Period">
+      <button type="button" class="chip" data-range="week">This week</button>
+      <button type="button" class="chip" data-range="month">This month</button>
+      <button type="button" class="chip" data-range="year">This year</button>
+    </div>
+    <div class="day-nav">
+      <button type="button" class="round" id="rPrev" aria-label="Earlier"><svg class="i"><use href="#i-left"/></svg></button>
+      <span class="day-pick" id="rLabel"></span>
+      <button type="button" class="round" id="rNext" aria-label="Later"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+    <div id="rBody"></div>
+  </section>
+
+</div>
+
+<!-- Edit drink sheet -->
+<div class="dim" id="dim" hidden></div>
+<section class="sheet" id="editSheet" role="dialog" aria-modal="true" aria-labelledby="eName" hidden>
+  <div class="grab"></div>
+  <h2 id="eName"></h2>
+  <div class="photo-pick">
+    <span class="thumb big" id="ePhoto"></span>
+    <div class="stack tight">
+      <button type="button" class="ghost" id="ePhotoBtn"><svg class="i"><use href="#i-camera"/></svg>Change photo</button>
+      <button type="button" class="ghost" id="ePhotoDel">Remove photo</button>
+    </div>
+  </div>
+  <div class="row2">
+    <label class="field"><span>Regular price (Rs.)</span><input id="ePrice" inputmode="numeric" maxlength="6"></label>
+    <label class="field"><span>Large price (optional)</span><input id="eLarge" inputmode="numeric" maxlength="6"></label>
+  </div>
+  <label class="field"><span>Sinhala name</span><input id="eSi" class="si" maxlength="60"></label>
+  <div class="field"><span>Available today?</span><div class="yn" data-yn="avail"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No (sold out)</button></div></div>
+  <div class="field"><span>Today's special?</span><div class="yn" data-yn="special"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+  <button type="button" class="danger" id="eRemove"><svg class="i"><use href="#i-trash"/></svg>Remove this drink</button>
+  <button type="button" class="btn" id="eDone">Done</button>
+</section>
+
+<!-- Money entry sheet -->
+<section class="sheet" id="entrySheet" role="dialog" aria-modal="true" aria-labelledby="enTitle" hidden>
+  <div class="grab"></div>
+  <h2 id="enTitle">Income</h2>
+  <div class="field"><span>Amount (Rs.)</span><input id="enAmount" class="big-input" inputmode="numeric" maxlength="9"></div>
+  <div class="field"><span>For</span><div class="chips wrap" id="enCats"></div></div>
+  <label class="field" id="enNewCatField" hidden><span>New name</span><span class="date-add"><input id="enNewCat" maxlength="30"><button type="button" class="ghost" id="enNewCatAdd">Add</button></span></label>
+  <label class="field"><span>Note (optional)</span><input id="enNote" maxlength="120"></label>
+  <p class="err" id="enErr" role="alert" hidden></p>
+  <div class="btn-row"><button type="button" class="danger" id="enDelete" hidden><svg class="i"><use href="#i-trash"/></svg>Delete</button>
+    <button type="button" class="btn" id="enSave">Save</button></div>
+</section>
+
+<!-- Photo crop -->
+<section class="crop-view" id="cropView" role="dialog" aria-modal="true" aria-label="Change photo" hidden>
+  <div class="bar"><button class="back" type="button" id="cropCancel"><svg class="i"><use href="#i-left"/></svg>Cancel</button><span class="muted" id="cropName"></span></div>
+  <div class="crop-box" id="cropBox"><canvas id="cropCanvas" width="800" height="800"></canvas><div class="crop-frame"></div></div>
+  <p class="muted small center">Drag the photo so the drink fills the square</p>
+  <label class="field"><span>Zoom</span><input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1"></label>
+  <div class="row2">
+    <label class="ghost file"><svg class="i"><use href="#i-camera"/></svg>Take photo<input type="file" accept="image/*" capture="environment" id="fileCam"></label>
+    <label class="ghost file"><svg class="i"><use href="#i-upload"/></svg>From gallery<input type="file" accept="image/*" id="fileGal"></label>
+  </div>
+  <p class="muted small center" id="cropInfo"></p>
+  <button type="button" class="btn" id="cropSave" disabled>Save photo</button>
+</section>
+
+<!-- Yes / No confirm -->
+<div class="modal" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" hidden>
+  <svg class="i big-ic"><use href="#i-trash"/></svg>
+  <h3 id="cfTitle"></h3>
+  <p class="muted" id="cfText"></p>
+  <button type="button" class="btn red" id="cfYes">Yes, remove</button>
+  <button type="button" class="btn grey" id="cfNo">No, keep it</button>
+</div>
+
+<div class="busy" id="busy" hidden><span class="spinner"></span><span id="busyText">Saving…</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="menu.js?v=5"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

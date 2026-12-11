@@ -4,10 +4,10 @@
   This is the only file you need to edit to change the menu.
   Categories, drink names and prices come from the shop's menu cards (Oct 2026).
   Descriptions, ingredients and health benefits were written to match each drink:
-  please check them. Hours: 8 AM to 9 PM. Location: Google Maps link below.
+  please check them. Hours: 8 AM to 8 PM. Location: Google Maps link below.
 
   - whatsapp: country code + number, no "+" and no leading 0
-              (e.g. 0740419546  ->  94740419546)
+              (e.g. 0712582689  ->  94712582689)
   - prices:   one entry per size, e.g. { "Regular": 450, "Large": 650 }
               (one size = no size choice is shown)
   - color:    two colours used to draw the drink (top, bottom)
@@ -19,9 +19,9 @@ window.JUICE_BAR = {
   shop: {
     name: "The Paradise Juice Bar",
     tagline: "Fresh juices, shakes, lassi and bubble tea",
-    whatsapp: "94740419546",
+    whatsapp: "94712582689",
     currency: "Rs.",
-    hours: { open: "08:00", close: "21:00" },   // 8 AM to 9 PM
+    hours: { open: "08:00", close: "20:00" },   // 8 AM to 8 PM
     address: "",                                 // e.g. "No. 12, Main Street, Kandy"
     mapUrl: "https://maps.app.goo.gl/zxAxbZAFGAKytTmB6",
     instagram: "",

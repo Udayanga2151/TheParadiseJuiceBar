@@ -51,9 +51,11 @@
   /* ---------- Drink art ---------- */
   function art(p, cls) {
     var style = 'style="--c1:' + esc(p.color[0]) + ";--c2:" + esc(p.color[1]) + '"';
-    if (p.image) return '<span class="art ' + (cls || "") + '" ' + style + '><img src="' + esc(p.image) + '" alt="" loading="lazy"></span>';
-    return '<span class="art ' + (cls || "") + '" ' + style + ' aria-hidden="true"><span class="straw"></span><span class="glass"></span>' +
-      (p.icon ? '<span class="fruit">' + esc(p.icon) + "</span>" : "") + "</span>";
+    // The drawn glass is always there; a photo covers it. If the photo can't load
+    // (e.g. a new photo still on its way to the site), it removes itself and the glass shows.
+    var glass = '<span class="straw"></span><span class="glass"></span>' + (p.icon ? '<span class="fruit">' + esc(p.icon) + "</span>" : "");
+    var img = p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" onerror="this.remove()">' : "";
+    return '<span class="art ' + (cls || "") + '" ' + style + ' aria-hidden="true">' + glass + img + "</span>";
   }
   function sizes(p) { return Object.keys(p.prices); }
   function minPrice(p) { return Math.min.apply(null, sizes(p).map(function (s) { return p.prices[s]; })); }
@@ -71,13 +73,24 @@
     var o = SHOP.hours.open.split(":").map(Number), c = SHOP.hours.close.split(":").map(Number);
     var now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
     var openM = o[0] * 60 + o[1], closeM = c[0] * 60 + c[1];
-    var isOpen = !SHOP.closedToday && mins >= openM && mins < closeM;
-    st.textContent = SHOP.closedToday ? "Closed today" : isOpen ? "Open now · closes " + clock(c) : "Closed · opens " + clock(o);
+    var todayKey = dayKey(now);
+    var closedNow = SHOP.closedToday || (SHOP.closedDates || []).indexOf(todayKey) >= 0;
+    var isOpen = !closedNow && mins >= openM && mins < closeM;
+    st.textContent = closedNow ? "Closed today" : isOpen ? "Open now · closes " + clock(c) : "Closed · opens " + clock(o);
     st.classList.toggle("open", isOpen);
     var dir = $("dirLink");
     if (dir) { dir.hidden = !SHOP.mapUrl; if (SHOP.mapUrl) dir.href = SHOP.mapUrl; }
     var note = $("notice");
-    if (note) { note.textContent = SHOP.notice || ""; note.hidden = !SHOP.notice; }
+    // Notice: the owner's own text, else the next closed day in the coming week
+    var text = SHOP.notice || "";
+    if (!text) {
+      var soon = (SHOP.closedDates || []).filter(function (d) { return d > todayKey && d <= dayKey(new Date(now.getTime() + 7 * 864e5)); })[0];
+      if (soon) {
+        var sd = soon.split("-").map(Number);
+        text = "Closed on " + new Date(sd[0], sd[1] - 1, sd[2]).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+      }
+    }
+    if (note) { note.textContent = text; note.hidden = !text; }
 
     if (TABLE) {
       var chip = $("tableChip");
@@ -85,6 +98,7 @@
       chip.hidden = false;
     }
   }
+  function dayKey(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function clock(hm) {
     var h = hm[0], m = hm[1], ap = h >= 12 ? "PM" : "AM";
     h = h % 12 || 12;
@@ -692,6 +706,7 @@
     if ("facebook" in s) SHOP.facebook = s.facebook;
     SHOP.closedToday = yes(s.closed_today);
     SHOP.notice = s.notice || "";
+    SHOP.closedDates = String(s.closed_dates || "").split(",").map(function (d) { return d.trim(); }).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); });
   }
 
   function fetchText(url) {
@@ -746,6 +761,25 @@
     renderFooter();
     renderCartButton();
   }
+
+  /* ---------- "Back to Admin" (only for the owner who came here from the admin app) ---------- */
+  function adminBack() {
+    var fromAdmin = false;
+    try {
+      if (new URLSearchParams(location.search).get("from") === "admin") {
+        sessionStorage.setItem("jb-from-admin", "1");
+        var url = new URL(location.href); url.searchParams.delete("from");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+      fromAdmin = sessionStorage.getItem("jb-from-admin") === "1";
+    } catch (e) {}
+    if (!fromAdmin) return;
+    var a = document.createElement("a");
+    a.className = "admin-back"; a.href = "admin.html#home";
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Back to Admin';
+    document.body.appendChild(a);
+  }
+  adminBack();
 
   /* ---------- Boot ---------- */
   try { applySheet(sheetCache.menu, sheetCache.settings); } catch (e) { sheetCache = {}; }

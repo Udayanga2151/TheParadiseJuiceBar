@@ -236,7 +236,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   border-radius: 18px; overflow: hidden; display: block;
   background: color-mix(in srgb, var(--c1) 18%, var(--surface-2));
 }
-.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .art .straw {
   position: absolute; left: 52%; top: 8%; width: 7%; height: 46%; border-radius: 4px;
   background: repeating-linear-gradient(180deg, #fff 0 6px, var(--accent) 6px 12px);
@@ -450,3 +450,12 @@ a.credit-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -10px 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* "Back to Admin" pill: shown only to the owner who opened the site from the admin app */
+.admin-back {
+  position: fixed; z-index: 41; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
+  border-radius: 999px; background: #fff; color: #000; font-weight: 800; text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+}
+.admin-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
