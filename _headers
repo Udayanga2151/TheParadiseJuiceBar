@@ -1,0 +1,21 @@
+# Cloudflare: extra HTTP headers
+
+# Owner admin app: never shown on Google, never cached (always the newest version)
+/admin*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
+# Android app link file
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+
+# Drink photos: phones keep them 1 hour, then check for a new one in the background
+/images/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+# Setup notes and the script source are not secret, but keep them out of Google
+/apps-script/*
+  X-Robots-Tag: noindex
+/docs/*
+  X-Robots-Tag: noindex

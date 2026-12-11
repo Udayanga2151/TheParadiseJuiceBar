@@ -1,0 +1,8 @@
+# Never commit these
+.env
+*.keystore
+*.jks
+signing-key-info.txt
+node_modules/
+.DS_Store
+Thumbs.db
